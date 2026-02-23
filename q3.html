@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Question 3</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="box">
+    <h2>Question 3</h2>
+    <p>What type of problems do you like?</p>
+
+    <label><input type="radio" name="q3" value="tech"> Logical Problems</label>
+    <label><input type="radio" name="q3" value="medical"> Health Issues</label>
+    <label><input type="radio" name="q3" value="business"> Market Challenges</label>
+    <label><input type="radio" name="q3" value="creative"> Design Challenges</label>
+
+    <button onclick="next()">Next</button>
+</div>
+
+<script>
+function next(){
+    let ans = document.querySelector('input[name="q3"]:checked');
+
+    if(!ans){
+        alert("Please select one option");
+        return;
+    }
+
+    localStorage.setItem("q3", ans.value);
+    window.location.href = "q4.html";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,113 @@
+/* Reset */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* Animated Multi-Color Background */
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(-45deg, #667eea, #764ba2, #6dd5ed, #2193b0);
+    background-size: 400% 400%;
+    animation: gradientMove 12s ease infinite;
+}
+
+/* Smooth Animation */
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Glass Card Effect */
+.box{
+    width:420px;
+    padding:40px;
+    border-radius:18px;
+    backdrop-filter: blur(18px);
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    color:white;
+}
+
+/* Headings */
+h2{
+    text-align:center;
+    margin-bottom:20px;
+    font-weight:600;
+    letter-spacing:0.5px;
+}
+
+h3{
+    margin:15px 0 8px;
+    font-size:15px;
+}
+
+/* Inputs */
+input{
+    width:100%;
+    padding:12px;
+    margin-bottom:12px;
+    border-radius:10px;
+    border:none;
+    background: rgba(255,255,255,0.25);
+    color:white;
+    font-size:14px;
+    transition:0.3s;
+}
+
+input::placeholder{
+    color:#f1f1f1;
+}
+
+input:focus{
+    outline:none;
+    background: rgba(255,255,255,0.4);
+}
+
+/* Labels */
+label{
+    display:block;
+    margin:10px 0;
+    cursor:pointer;
+}
+
+/* Buttons */
+button{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border:none;
+    border-radius:10px;
+    background: linear-gradient(135deg,#ff6a00,#ee0979);
+    color:white;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:translateY(-2px);
+    box-shadow:0 8px 20px rgba(0,0,0,0.3);
+}
+
+/* Divider */
+hr{
+    margin:20px 0;
+    border:none;
+    height:1px;
+    background: rgba(255,255,255,0.3);
+}
+
+/* Result Text */
+#result{
+    margin-top:15px;
+    font-size:15px;
+    line-height:1.6;
+}

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Question 1</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="box">
+<h2>Question 1</h2>
+<p>What do you enjoy most?</p>
+
+<label><input type="radio" name="q1" value="tech"> Coding</label>
+<label><input type="radio" name="q1" value="medical"> Helping People</label>
+<label><input type="radio" name="q1" value="business"> Business</label>
+<label><input type="radio" name="q1" value="creative"> Designing</label>
+
+<button onclick="next()">Next</button>
+</div>
+
+<script>
+function next(){
+    let ans=document.querySelector('input[name="q1"]:checked');
+    if(!ans){ alert("Select one"); return; }
+
+    localStorage.setItem("q1",ans.value);
+    window.location.href="q2.html";
+}
+</script>
+
+</body>
+</html>

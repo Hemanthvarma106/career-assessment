@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Question 4</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="box">
+    <h2>Question 4</h2>
+    <p>Preferred Work Environment?</p>
+
+    <label><input type="radio" name="q4" value="tech"> IT Companies / Computers</label>
+    <label><input type="radio" name="q4" value="medical"> Hospitals / Clinics</label>
+    <label><input type="radio" name="q4" value="business"> Corporate Offices</label>
+    <label><input type="radio" name="q4" value="creative"> Design Studios</label>
+
+    <button onclick="finish()">See Result</button>
+</div>
+
+<script>
+function finish(){
+    let ans = document.querySelector('input[name="q4"]:checked');
+
+    if(!ans){
+        alert("Please select one option");
+        return;
+    }
+
+    localStorage.setItem("q4", ans.value);
+    window.location.href = "result.html";
+}
+</script>
+
+</body>
+</html>

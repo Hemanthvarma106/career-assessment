@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Panel</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="box">
+<h2>All Students Data</h2>
+<div id="data"></div>
+</div>
+
+<script>
+let users=JSON.parse(localStorage.getItem("users"))||[];
+
+let output="";
+
+users.forEach(u=>{
+    output+="<hr>";
+    output+="Username: "+u.username+"<br>";
+    output+="Career: "+u.career+"<br>";
+    output+="Answers: "+JSON.stringify(u.answers)+"<br>";
+});
+
+document.getElementById("data").innerHTML=output;
+</script>
+
+</body>
+</html>

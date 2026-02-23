@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Result</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="box">
+<h2>Your Career Result</h2>
+<p id="result"></p>
+<button onclick="restart()">Go to Login</button>
+</div>
+
+<script>
+
+// Get users list
+let users = JSON.parse(localStorage.getItem("users")) || [];
+
+// Get current user
+let currentUser = localStorage.getItem("currentUser");
+
+// Safety check
+if(!currentUser){
+    document.getElementById("result").innerHTML = "No user logged in!";
+}
+else{
+
+    let userData = users.find(u => u.username === currentUser);
+
+    if(!userData){
+        document.getElementById("result").innerHTML = "User data not found!";
+    }
+    else{
+
+        let scores = { tech:0, medical:0, business:0, creative:0 };
+
+        ["q1","q2","q3","q4"].forEach(q=>{
+            let ans = localStorage.getItem(q);
+            if(ans && scores.hasOwnProperty(ans)){
+                scores[ans]++;
+                userData.answers[q] = ans;
+            }
+        });
+
+        let max = Math.max(...Object.values(scores));
+        let careerKey = Object.keys(scores).find(k=>scores[k]===max);
+
+        let careerText = "No Career Selected";
+
+        switch(careerKey){
+            case "tech": careerText="Software Engineer"; break;
+            case "medical": careerText="Doctor"; break;
+            case "business": careerText="Business Analyst"; break;
+            case "creative": careerText="Designer"; break;
+        }
+
+        userData.career = careerText;
+
+        localStorage.setItem("users", JSON.stringify(users));
+
+        document.getElementById("result").innerHTML =
+        currentUser + "<br><br>Career: <b>"+careerText+"</b>";
+    }
+}
+
+function restart(){
+    window.location.href="login.html";
+}
+
+</script>
+
+</body>
+</html>

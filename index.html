@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Career Portal</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="box">
+<h2>Career Assessment Portal</h2>
+
+<h3>Sign Up</h3>
+<input type="text" id="signupUser" placeholder="Create Username">
+<input type="text" id="signupId" placeholder="Create ID">
+<button onclick="signup()">Sign Up</button>
+
+<hr>
+
+<h3>Sign In</h3>
+<input type="text" id="loginUser" placeholder="Username">
+<input type="text" id="loginId" placeholder="ID">
+<button onclick="signin()">Sign In</button>
+</div>
+
+<script>
+
+function signup(){
+    let user=document.getElementById("signupUser").value;
+    let id=document.getElementById("signupId").value;
+
+    if(user==""||id==""){
+        alert("Enter details");
+        return;
+    }
+
+    let users=JSON.parse(localStorage.getItem("users"))||[];
+
+    let exists=users.find(u=>u.username===user);
+
+    if(exists){
+        alert("User already exists! Sign In.");
+        return;
+    }
+
+    users.push({
+        username:user,
+        id:id,
+        answers:{},
+        career:""
+    });
+
+    localStorage.setItem("users",JSON.stringify(users));
+    alert("Signup Successful!");
+}
+
+function signin(){
+    let user=document.getElementById("loginUser").value;
+    let id=document.getElementById("loginId").value;
+
+    let users=JSON.parse(localStorage.getItem("users"))||[];
+
+    let found=users.find(u=>u.username===user && u.id===id);
+
+    if(!found){
+        alert("Invalid credentials");
+        return;
+    }
+
+    localStorage.setItem("currentUser",user);
+
+    // 🔥 Important Logic
+    if(found.career && found.career !== ""){
+        window.location.href="result.html";
+    }
+    else{
+        window.location.href="q1.html";
+    }
+
+}
+
+</script>
+
+</body>
+</html>
